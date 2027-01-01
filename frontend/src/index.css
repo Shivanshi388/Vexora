@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    background-color: #151311;
+    color: #f5efe6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #100e0c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #423931;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #df8b4d;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-editorial {
+    @apply bg-vx-surface border border-vx-border rounded-xl shadow-card transition-all duration-300 ease-out;
+  }
+  .card-editorial:hover {
+    @apply border-vx-bronze/45;
+  }
+
+  .card-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-editorial hover:border-vx-bronze/50;
+  }
+
+  .btn-bronze {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2.5 rounded-full bg-vx-bronze px-6 py-3 text-sm font-semibold text-vx-espresso transition-all duration-300 hover:bg-vx-bronze-dark hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-bronze::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+  .btn-bronze:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-espresso {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-vx-ink px-6 py-3 text-sm font-semibold text-vx-espresso transition-all duration-300 hover:bg-vx-brass hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-vx-border bg-vx-surface/70 px-5 py-2.5 text-sm font-medium text-vx-ink transition-all duration-200 hover:border-vx-bronze hover:text-vx-brass hover:-translate-y-0.5;
+  }
+
+  .input-editorial {
+    @apply w-full rounded-lg border border-vx-border bg-vx-card px-3.5 py-2.5 text-sm text-vx-ink placeholder:text-vx-muted/60 outline-none transition-all duration-200 focus:border-vx-bronze focus:ring-2 focus:ring-vx-bronze/20;
+  }
+
+  .label-editorial {
+    @apply block text-[11px] font-medium uppercase tracking-[0.12em] text-vx-muted mb-1.5;
+  }
+}
+
+/* Core entrance keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes growWidth {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Infinite smooth horizontal marquee strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gentle floating drift */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(1deg);
+  }
+}
+
+@keyframes alertPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(235, 106, 94, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(235, 106, 94, 0);
+  }
+}
+
+@keyframes liveDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 6.5s ease-in-out infinite;
+}
+
+.animate-alert-pulse {
+  animation: alertPulse 2.4s ease-in-out infinite;
+}
+
+.animate-live-dot {
+  animation: liveDot 2s ease-in-out infinite;
+}
+
+/* Hand-drawn SVG stroke reveal */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 340;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-stroke {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+/* Scroll reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth CSS grid accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-content[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Progress bar animated fill */
+.progress-fill {
+  transform-origin: left center;
+  animation: growWidth 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 110ms; }
+.stagger-3 { animation-delay: 170ms; }
+.stagger-4 { animation-delay: 230ms; }
+.stagger-5 { animation-delay: 290ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-alert-pulse,
+  .animate-live-dot,
+  .progress-fill,
+  .animate-fade-up,
+  .animate-scale-in,
+  .animate-slide-down {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
